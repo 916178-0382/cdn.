@@ -2,19 +2,74 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>cdn</title>
+  <!-- Ruffleを正しく読み込む -->
   <script src="https://unpkg.com"></script>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #121212;
+      color: #ffffff;
+      margin: 0;
+      padding: 32px 16px;
+      text-align: center;
+    }
+    .nav-bar {
+      margin-bottom: 32px;
+    }
+    .nav-bar a {
+      display: inline-block;
+      padding: 12px 28px;
+      background-color: #1db954;
+      color: #000000;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 24px;
+      font-size: 1rem;
+    }
+    .nav-bar a:hover {
+      opacity: 0.9;
+    }
+    .swf-list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+    .swf-item {
+      background: #1e1e1e;
+      padding: 16px;
+      border-radius: 12px;
+      max-width: 100%;
+    }
+    embed,
+    ruffle-player {
+      max-width: 100%;
+      display: block;
+    }
+  </style>
 </head>
 <body>
-  <!-- SWFの埋め込み -->
-  <embed src="/media/cirno_lamune.swf" width="640" height="480" />
-　<a href="/music-player.html">音楽プレイヤー</a>
-　<embed src="/media/doom.swf" width="640" height="480" />
-  <embed src="/media/saisen.swf" width="640" height="480" />
-  <embed src="/media/guruguru.swf" width="640" height="480" />
+  <!-- 音楽プレイヤーへのリンクボタン -->
+  <div class="nav-bar">
+    <a href="/music-player.html">🎵 音楽プレイヤーを開く</a>
+  </div>
+
+  <!-- SWF一覧（縦並び） -->
+  <div class="swf-list">
+    <div class="swf-item">
+      <embed src="/media/cirno_lamune.swf" width="640" height="480" />
+    </div>
+    <div class="swf-item">
+      <embed src="/media/doom.swf" width="640" height="480" />
+    </div>
+    <div class="swf-item">
+      <embed src="/media/saisen.swf" width="640" height="480" />
+    </div>
+    <div class="swf-item">
+      <embed src="/media/guruguru.swf" width="640" height="480" />
+    </div>
+  </div>
 </body>
 </html>
