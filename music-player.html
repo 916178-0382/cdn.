@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>音楽プレイヤー</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+  <div class="player-container">
+    <!-- ジャケット画像と曲情報 -->
+    <div class="now-playing">
+      <img id="cover-img" src="/media/default-cover.jpg" alt="ジャケット画像">
+      <h2 id="track-title">読み込み中...</h2>
+      <p id="track-artist">-</p>
+    </div>
+
+    <!-- スペクトラムアナライザ（波形バー） -->
+    <canvas id="visualizer" width="430" height="70"></canvas>
+
+    <!-- シークバーと時間 -->
+    <div class="progress-area">
+      <span id="current-time">0:00</span>
+      <input type="range" id="seek-bar" value="0" min="0" max="100" step="0.1">
+      <span id="duration">0:00</span>
+    </div>
+
+    <!-- 操作ボタン -->
+    <div class="controls">
+      <button id="shuffle-btn" title="シャッフル">🔀</button>
+      <button id="prev-btn" title="前の曲">⏮</button>
+      <button id="play-pause-btn" title="再生/一時停止">▶</button>
+      <button id="next-btn" title="次の曲">⏭</button>
+      <button id="loop-btn" title="リピート">🔁</button>
+    </div>
+
+    <!-- 音量 ＆ 再生速度 -->
+    <div class="sub-controls">
+      <div class="volume-area">
+        <span>🔊</span>
+        <input type="range" id="volume-bar" value="1" min="0" max="1" step="0.01">
+      </div>
+      <div class="speed-area">
+        <label for="speed-select">速度:</label>
+        <select id="speed-select">
+          <option value="0.5">0.5x</option>
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2">2.0x</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- JSONから自動生成されるプレイリスト -->
+    <ul id="playlist" class="playlist"></ul>
+
+    <!-- 音声再生本体（CORS対策のcrossorigin属性付き） -->
+    <audio id="audio-player" crossorigin="anonymous"></audio>
+  </div>
+
+  <script src="/player.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
