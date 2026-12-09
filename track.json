@@ -1,0 +1,32 @@
+[
+  {
+    "title": "noko1",
+    "artist": "My Portfolio",
+    "url": "/media/noko1.ogg",
+    "cover": "/media/j%20j%20j%20.png"
+  },
+  {
+    "title": "noko2",
+    "artist": "My Portfolio",
+    "url": "/media/noko2.ogg",
+    "cover": "/media/j%20j%20j%20.png"
+  },
+  {
+    "title": "phony",
+    "artist": "My Portfolio",
+    "url": "/media/phony.ogg",
+    "cover": "/media/j%20j%20j%20.png"
+  },
+  {
+    "title": "pota-",
+    "artist": "My Portfolio",
+    "url": "/media/pota-.ogg",
+    "cover": "/media/j%20j%20j%20.png"
+  },
+  {
+    "title": "syaruru",
+    "artist": "My Portfolio",
+    "url": "/media/syaruru.ogg",
+    "cover": "/media/j%20j%20j%20.png"
+  }
+]
