@@ -28,5 +28,11 @@
     "artist": "My Portfolio",
     "url": "/media/syaruru.ogg",
     "cover": "/media/j%20j%20j%20.png"
+  },
+  {
+    "title": "dis",
+    "artist": "My Portfolio",
+    "url": "/media/dis.mp3",
+    "cover": "/media/j%20j%20j%20.png"
   }
 ]
