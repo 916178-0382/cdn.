@@ -4,19 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>cdn</title>
-  <!-- Ruffleを正しく読み込む -->
-  <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+  <script>
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.RufflePlayer.config = {
+      autoplay: "off", // 9個同時に音や処理が走って重くなるのを防ぐ
+      unmuteOverlay: "visible"
+    };
+  </script>
+  <script src="https://unpkg.com"></script>
   <style>
     body {
       font-family: sans-serif;
       background-color: #121212;
       color: #ffffff;
       margin: 0;
-      padding: 32px 16px;
+      padding: 24px 16px;
       text-align: center;
     }
     .nav-bar {
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
     .nav-bar a {
       display: inline-block;
@@ -31,44 +37,76 @@
     .nav-bar a:hover {
       opacity: 0.9;
     }
-    .swf-list {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 32px;
+    .swf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 640px));
+      justify-content: center;
+      gap: 24px;
+      max-width: 1340px;
+      margin: 0 auto;
     }
     .swf-item {
       background: #1e1e1e;
-      padding: 16px;
+      padding: 12px;
       border-radius: 12px;
-      max-width: 100%;
+    }
+    .swf-title {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      color: #aaa;
     }
     embed,
     ruffle-player {
-      max-width: 100%;
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      aspect-ratio: 4 / 3;
       display: block;
+      margin: 0 auto;
     }
   </style>
 </head>
 <body>
-  <!-- 音楽プレイヤーへのリンクボタン -->
   <div class="nav-bar">
     <a href="/music-player.html">🎵 音楽プレイヤーを開く</a>
   </div>
 
-  <!-- SWF一覧（縦並び） -->
-  <div class="swf-list">
+  <div class="swf-grid">
     <div class="swf-item">
+      <p class="swf-title">cirno_lamune</p>
       <embed src="/media/cirno_lamune.swf" width="640" height="480" />
     </div>
     <div class="swf-item">
+      <p class="swf-title">doom</p>
       <embed src="/media/doom.swf" width="640" height="480" />
     </div>
     <div class="swf-item">
+      <p class="swf-title">saisen</p>
       <embed src="/media/saisen.swf" width="640" height="480" />
     </div>
     <div class="swf-item">
+      <p class="swf-title">guruguru</p>
       <embed src="/media/guruguru.swf" width="640" height="480" />
+    </div>
+    <div class="swf-item">
+      <p class="swf-title">yorare</p>
+      <embed src="/media/yorare.swf" width="640" height="480" />
+    </div>
+    <div class="swf-item">
+      <p class="swf-title">win31esc</p>
+      <embed src="/media/win31esc.swf" width="640" height="480" />
+    </div>
+    <div class="swf-item">
+      <p class="swf-title">so_nano_ka</p>
+      <embed src="/media/so_nano_ka.swf" width="640" height="480" />
+    </div>
+    <div class="swf-item">
+      <p class="swf-title">troubled_windows</p>
+      <embed src="/media/troubled_windows.swf" width="640" height="480" />
+    </div>
+    <div class="swf-item">
+      <p class="swf-title">os_pittan</p>
+      <embed src="/media/os_pittan.swf" width="640" height="480" />
     </div>
   </div>
 </body>
