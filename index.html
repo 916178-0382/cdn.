@@ -4,110 +4,158 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>cdn</title>
-  <script>
-    window.RufflePlayer = window.RufflePlayer || {};
-    window.RufflePlayer.config = {
-      autoplay: "off", // 9個同時に音や処理が走って重くなるのを防ぐ
-      unmuteOverlay: "visible"
-    };
-  </script>
-  <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+  <script src="https://unpkg.com"></script>
   <style>
-    body {
-      font-family: sans-serif;
-      background-color: #121212;
-      color: #ffffff;
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
       margin: 0;
-      padding: 24px 16px;
-      text-align: center;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
-    .nav-bar {
-      margin-bottom: 28px;
+
+    /* 上部の操作バー */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background-color: #181818;
+      border-bottom: 1px solid #333;
+      z-index: 10;
     }
-    .nav-bar a {
-      display: inline-block;
-      padding: 12px 28px;
+
+    .controls-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    select {
+      background: #2a2a2a;
+      color: #fff;
+      border: 1px solid #555;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      background-color: #2a2a2a;
+      color: #ffffff;
+      border: 1px solid #555;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #3a3a3a;
+    }
+
+    .btn-music {
       background-color: #1db954;
       color: #000000;
-      text-decoration: none;
+      border: none;
       font-weight: bold;
-      border-radius: 24px;
-      font-size: 1rem;
     }
-    .nav-bar a:hover {
+
+    .btn-music:hover {
       opacity: 0.9;
     }
-    .swf-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 640px));
-      justify-content: center;
-      gap: 24px;
-      max-width: 1340px;
-      margin: 0 auto;
-    }
-    .swf-item {
-      background: #1e1e1e;
-      padding: 12px;
-      border-radius: 12px;
-    }
-    .swf-title {
-      margin: 0 0 8px;
-      font-size: 0.9rem;
-      color: #aaa;
-    }
-    embed,
-    ruffle-player {
+
+    /* SWFを画面いっぱいに広げるステージ */
+    #swf-stage {
+      flex: 1;
       width: 100%;
-      max-width: 640px;
-      height: auto;
-      aspect-ratio: 4 / 3;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #000;
+    }
+
+    ruffle-player,
+    embed {
+      width: 100%;
+      height: 100%;
       display: block;
-      margin: 0 auto;
     }
   </style>
 </head>
 <body>
-  <div class="nav-bar">
-    <a href="/music-player.html">🎵 音楽プレイヤーを開く</a>
+  <!-- 上部メニューバー -->
+  <div class="top-bar">
+    <div class="controls-left">
+      <label for="swf-select">作品選択:</label>
+      <select id="swf-select">
+        <option value="/media/cirno_lamune.swf">cirno_lamune</option>
+        <option value="/media/doom.swf">doom</option>
+        <option value="/media/saisen.swf">saisen</option>
+        <option value="/media/guruguru.swf">guruguru</option>
+        <option value="/media/yorare.swf">yorare</option>
+        <option value="/media/win31esc.swf">win31esc</option>
+        <option value="/media/so_nano_ka.swf">so_nano_ka</option>
+        <option value="/media/troubled_windows.swf">troubled_windows</option>
+        <option value="/media/os_pittan.swf">os_pittan</option>
+      </select>
+      <button id="fullscreen-btn" class="btn">⛶ 全画面</button>
+    </div>
+
+    <a href="/music-player.html" class="btn btn-music">🎵 音楽プレイヤー</a>
   </div>
 
-  <div class="swf-grid">
-    <div class="swf-item">
-      <p class="swf-title">cirno_lamune</p>
-      <embed src="/media/cirno_lamune.swf" width="640" height="480" />
-    </div>
-    <div class="swf-item">
-      <p class="swf-title">doom</p>
-      <embed src="/media/doom.swf" width="640" height="480" />
-    </div>
-    <div class="swf-item">
-      <p class="swf-title">saisen</p>
-      <embed src="/media/saisen.swf" width="640" height="480" />
-    </div>
-    <div class="swf-item">
-      <p class="swf-title">guruguru</p>
-      <embed src="/media/guruguru.swf" width="640" height="480" />
-    </div>
-    <div class="swf-item">
-      <p class="swf-title">yorare</p>
-      <embed src="/media/yorare.swf" width="640" height="480" />
-    </div>
-    <div class="swf-item">
-      <p class="swf-title">win31esc</p>
-      <embed src="/media/win31esc.swf" width="640" height="480" />
-    </div>
-    <div class="swf-item">
-      <p class="swf-title">so_nano_ka</p>
-      <embed src="/media/so_nano_ka.swf" width="640" height="480" />
-    </div>
-    <div class="swf-item">
-      <p class="swf-title">troubled_windows</p>
-      <embed src="/media/troubled_windows.swf" width="640" height="480" />
-    </div>
-    <div class="swf-item">
-      <p class="swf-title">os_pittan</p>
-      <embed src="/media/os_pittan.swf" width="640" height="480" />
-    </div>
-  </div>
+  <!-- SWF表示エリア（画面全体） -->
+  <div id="swf-stage"></div>
+
+  <script>
+    const stage = document.getElementById('swf-stage');
+    const select = document.getElementById('swf-select');
+    const fullscreenBtn = document.getElementById('fullscreen-btn');
+    let player = null;
+
+    // Ruffleプレイヤーを画面いっぱいに生成してSWFを読み込む
+    function loadSwf(url) {
+      stage.innerHTML = '';
+      const ruffle = window.RufflePlayer.newest();
+      player = ruffle.createPlayer();
+      player.style.width = '100%';
+      player.style.height = '100%';
+      stage.appendChild(player);
+      player.load(url);
+    }
+
+    // プルダウン変更時に切り替え
+    select.addEventListener('change', (e) => {
+      loadSwf(e.target.value);
+    });
+
+    // 全画面（フルスクリーン）ボタン
+    fullscreenBtn.addEventListener('click', () => {
+      if (stage.requestFullscreen) {
+        stage.requestFullscreen();
+      } else if (player && player.enterFullscreen) {
+        player.enterFullscreen();
+      }
+    });
+
+    // ページ読み込み時に最初のSWFを表示
+    window.addEventListener('load', () => {
+      loadSwf(select.value);
+    });
+  </script>
 </body>
 </html>
